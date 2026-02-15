@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CWT - Center World Token</title>
+  <meta name="description" content="Center World Token (CWT) - A BEP-20 token on BNB Smart Chain. Trade CWT on PancakeSwap.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0a0e1a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: radial-gradient(ellipse at 50% 0%, #1a1f4e 0%, #0a0e1a 70%);
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff05" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,138.7C672,128,768,160,864,186.7C960,213,1056,235,1152,224C1248,213,1344,171,1392,149.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/></svg>') no-repeat bottom;
+      background-size: cover;
+      pointer-events: none;
+    }
+    .logo { width: 120px; height: 120px; border-radius: 50%; margin-bottom: 24px; box-shadow: 0 0 60px rgba(240, 185, 11, 0.3); }
+    .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 8px; background: linear-gradient(135deg, #f0b90b, #f8d12f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero .subtitle { font-size: 1.3rem; color: #8892b0; margin-bottom: 40px; }
+    .hero .price { font-size: 1.1rem; color: #64ffda; margin-bottom: 32px; }
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary { background: #f0b90b; color: #000; }
+    .btn-primary:hover { background: #f8d12f; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240, 185, 11, 0.3); }
+    .btn-secondary { background: transparent; color: #f0b90b; border: 2px solid #f0b90b; }
+    .btn-secondary:hover { background: rgba(240, 185, 11, 0.1); transform: translateY(-2px); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: -60px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, #151b30, #1a2140);
+      border: 1px solid #2a3060;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+    .stat-card .value { font-size: 1.5rem; font-weight: 700; color: #f0b90b; margin-bottom: 8px; }
+    .stat-card .label { font-size: 0.9rem; color: #8892b0; }
+
+    /* Sections */
+    section { max-width: 900px; margin: 80px auto; padding: 0 20px; }
+    section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 32px; text-align: center; }
+
+    /* About */
+    .about-text { font-size: 1.1rem; line-height: 1.8; color: #a8b2d1; text-align: center; max-width: 700px; margin: 0 auto; }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .feature-card {
+      background: linear-gradient(135deg, #151b30, #1a2140);
+      border: 1px solid #2a3060;
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+    .feature-card .icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 1.2rem; margin-bottom: 12px; }
+    .feature-card p { color: #8892b0; line-height: 1.6; }
+
+    /* Contract */
+    .contract-box {
+      background: linear-gradient(135deg, #151b30, #1a2140);
+      border: 1px solid #2a3060;
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+    .contract-box .address {
+      font-family: monospace;
+      font-size: 0.95rem;
+      color: #64ffda;
+      background: #0d1117;
+      padding: 12px 20px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin: 16px 0;
+      cursor: pointer;
+    }
+    .contract-box .address:hover { background: #161b22; }
+    .copy-hint { font-size: 0.85rem; color: #8892b0; }
+
+    /* How to buy */
+    .steps { display: grid; gap: 20px; max-width: 600px; margin: 0 auto; }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, #151b30, #1a2140);
+      border: 1px solid #2a3060;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .step-num {
+      background: #f0b90b;
+      color: #000;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-text h4 { margin-bottom: 4px; }
+    .step-text p { color: #8892b0; font-size: 0.9rem; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #4a5568;
+      border-top: 1px solid #1a2040;
+      margin-top: 80px;
+    }
+    footer a { color: #f0b90b; text-decoration: none; }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    nav .brand img { width: 36px; height: 36px; border-radius: 50%; }
+    nav a.nav-btn { background: #f0b90b; color: #000; padding: 8px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.2rem; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">
+      <img src="logo.png" alt="CWT">
+      <span>CWT</span>
+    </div>
+    <a class="nav-btn" href="https://pancakeswap.finance/swap?outputCurrency=0xaD7B6236535aB393529364Cdb3667A069d6C136B" target="_blank">Trade on PancakeSwap</a>
+  </nav>
+
+  <div class="hero">
+    <img src="logo.png" alt="CWT Logo" class="logo">
+    <h1>Center World Token</h1>
+    <p class="subtitle">Connecting the World Through Blockchain</p>
+    <p class="price">1 CWT = 0.0001 BNB | BNB Smart Chain (BEP-20)</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://pancakeswap.finance/swap?outputCurrency=0xaD7B6236535aB393529364Cdb3667A069d6C136B" target="_blank">Buy CWT on PancakeSwap</a>
+      <a class="btn btn-secondary" href="https://bscscan.com/token/0xaD7B6236535aB393529364Cdb3667A069d6C136B" target="_blank">View on BscScan</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="value">1,000,000,000</div>
+      <div class="label">Total Supply</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">BEP-20</div>
+      <div class="label">Token Standard</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">BSC</div>
+      <div class="label">Blockchain</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">18</div>
+      <div class="label">Decimals</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>About CWT</h2>
+    <p class="about-text">
+      Center World Token (CWT) is a BEP-20 token built on the BNB Smart Chain. 
+      Designed to be a bridge connecting communities worldwide, CWT leverages the speed, 
+      security, and low transaction costs of the BSC network to enable seamless 
+      peer-to-peer transactions across the globe.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why CWT?</h2>
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">&#9889;</div>
+        <h3>Fast Transactions</h3>
+        <p>Built on BNB Smart Chain with ~3 second block times for near-instant transfers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128176;</div>
+        <h3>Low Fees</h3>
+        <p>Minimal gas fees on BSC make CWT transactions affordable for everyone.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128274;</div>
+        <h3>Secure</h3>
+        <p>Smart contract built with OpenZeppelin's battle-tested, audited libraries.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contract Address</h2>
+    <div class="contract-box">
+      <p>CWT Token Contract (BNB Smart Chain)</p>
+      <div class="address" onclick="navigator.clipboard.writeText('0xaD7B6236535aB393529364Cdb3667A069d6C136B'); this.nextElementSibling.textContent='Copied!'">
+        0xaD7B6236535aB393529364Cdb3667A069d6C136B
+      </div>
+      <p class="copy-hint">Click to copy</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to Buy CWT</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Get a Wallet</h4>
+          <p>Download MetaMask or Trust Wallet and set up BNB Smart Chain network.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Get BNB</h4>
+          <p>Buy BNB from any exchange and transfer it to your wallet.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Swap on PancakeSwap</h4>
+          <p>Go to PancakeSwap, connect your wallet, and swap BNB for CWT.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>Add CWT to Wallet</h4>
+          <p>Import the CWT token contract address to see your balance in your wallet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tokenomics</h2>
+    <div class="contract-box">
+      <table style="width:100%; text-align:left; border-collapse:collapse;">
+        <tr style="border-bottom:1px solid #2a3060;">
+          <td style="padding:12px; color:#8892b0;">Token Name</td>
+          <td style="padding:12px; font-weight:600;">Center World Token</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2a3060;">
+          <td style="padding:12px; color:#8892b0;">Symbol</td>
+          <td style="padding:12px; font-weight:600;">CWT</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2a3060;">
+          <td style="padding:12px; color:#8892b0;">Total Supply</td>
+          <td style="padding:12px; font-weight:600;">1,000,000,000</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2a3060;">
+          <td style="padding:12px; color:#8892b0;">Blockchain</td>
+          <td style="padding:12px; font-weight:600;">BNB Smart Chain</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2a3060;">
+          <td style="padding:12px; color:#8892b0;">Token Standard</td>
+          <td style="padding:12px; font-weight:600;">BEP-20</td>
+        </tr>
+        <tr>
+          <td style="padding:12px; color:#8892b0;">Initial Price</td>
+          <td style="padding:12px; font-weight:600; color:#64ffda;">1 CWT = 0.0001 BNB</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Center World Token (CWT). All rights reserved.</p>
+    <p style="margin-top:8px;">
+      <a href="https://bscscan.com/token/0xaD7B6236535aB393529364Cdb3667A069d6C136B" target="_blank">BscScan</a> &nbsp;|&nbsp;
+      <a href="https://pancakeswap.finance/swap?outputCurrency=0xaD7B6236535aB393529364Cdb3667A069d6C136B" target="_blank">PancakeSwap</a>
+    </p>
+  </footer>
+
+</body>
+</html>
